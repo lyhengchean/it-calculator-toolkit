@@ -1,0 +1,834 @@
+/* =========================================================
+   IT Calculator Toolkit — assets/style.css
+   Modern, clean, responsive (Light default + Dark via body.dark)
+   ========================================================= */
+
+/* -----------------------------
+   1) Theme Variables (Light)
+------------------------------ */
+:root {
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell,
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  --text-xs: 0.875rem;
+  --text-sm: 0.95rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+
+  --line: 1.5;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  /* Borders */
+  --border: 1px;
+  --ring: 3px;
+
+  /* Shadows */
+  --shadow-sm: 0 6px 18px rgba(16, 24, 40, 0.08);
+  --shadow-md: 0 14px 36px rgba(16, 24, 40, 0.12);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* Colors (Light) */
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #fbfcff;
+  --text: #101828;
+  --muted: #475467;
+  --subtle: #667085;
+
+  --border-color: #e4e7ec;
+  --border-strong: #cfd4dc;
+
+  --primary: #4f46e5;
+  --primary-strong: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.14);
+
+  --success: #12b76a;
+  --danger: #f04438;
+  --warning: #f79009;
+
+  --focus: rgba(79, 70, 229, 0.35);
+
+  /* Control surfaces */
+  --input-bg: #ffffff;
+  --input-text: var(--text);
+  --input-placeholder: #98a2b3;
+
+  /* Calculator button palette (Light) */
+  --btn-bg: #ffffff;
+  --btn-text: #101828;
+  --btn-border: #e4e7ec;
+  --btn-hover: #f2f4f7;
+  --btn-active: #e4e7ec;
+
+  --btn-op-bg: #f8f9ff;
+  --btn-op-text: #2d3282;
+  --btn-op-border: #dfe3ff;
+
+  --btn-eq-bg: var(--primary);
+  --btn-eq-text: #ffffff;
+
+  /* Transitions */
+  --t-fast: 120ms;
+  --t-med: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout */
+  --container: 1200px;
+}
+
+/* -----------------------------
+   Dark Mode Variables
+------------------------------ */
+body.dark {
+  --bg: #0b1220;
+  --surface: #0f172a;
+  --surface-2: #111c34;
+  --text: #e6eaf2;
+  --muted: #b1b9cc;
+  --subtle: #8b95ad;
+
+  --border-color: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --primary: #7c8cff;
+  --primary-strong: #6c7cff;
+  --primary-soft: rgba(124, 140, 255, 0.18);
+
+  --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 22px 56px rgba(0, 0, 0, 0.45);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-text: var(--text);
+  --input-placeholder: rgba(230, 234, 242, 0.55);
+
+  --btn-bg: rgba(255, 255, 255, 0.04);
+  --btn-text: var(--text);
+  --btn-border: rgba(255, 255, 255, 0.12);
+  --btn-hover: rgba(255, 255, 255, 0.08);
+  --btn-active: rgba(255, 255, 255, 0.12);
+
+  --btn-op-bg: rgba(124, 140, 255, 0.10);
+  --btn-op-text: #cdd4ff;
+  --btn-op-border: rgba(124, 140, 255, 0.26);
+
+  --btn-eq-bg: var(--primary);
+  --btn-eq-text: #0b1220;
+
+  --focus: rgba(124, 140, 255, 0.42);
+}
+
+/* -----------------------------
+   Base / Reset
+------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: var(--line);
+  background: var(--bg);
+  color: var(--text);
+
+  transition:
+    background-color var(--t-med) var(--ease),
+    color var(--t-med) var(--ease);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+}
+
+p + p {
+  margin-top: var(--space-3);
+}
+
+/* Utility for hidden legends/title elements (keeps semantics accessible) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-150%);
+  transition: transform var(--t-fast) var(--ease);
+  z-index: 50;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: none;
+}
+
+/* -----------------------------
+   Header / Footer
+------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom: var(--border) solid var(--border-color);
+  backdrop-filter: blur(10px);
+  transition:
+    background-color var(--t-med) var(--ease),
+    border-color var(--t-med) var(--ease);
+}
+
+.header-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.site-title {
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+  letter-spacing: -0.02em;
+}
+
+.site-footer {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-4) var(--space-12);
+  color: var(--subtle);
+  text-align: center;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  appearance: none;
+  border: var(--border) solid var(--border-color);
+  background: var(--surface);
+  color: var(--text);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.theme-toggle:hover {
+  background: var(--surface-2);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+/* -----------------------------
+   Main Layout
+------------------------------ */
+.site-main {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) var(--space-10);
+}
+
+.app-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+}
+
+/* Desktop: two columns */
+@media (min-width: 980px) {
+  .app-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Card / Panel */
+.panel {
+  background: var(--surface);
+  border: var(--border) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    background-color var(--t-med) var(--ease),
+    border-color var(--t-med) var(--ease),
+    box-shadow var(--t-med) var(--ease);
+}
+
+.panel-header {
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  border-bottom: var(--border) solid var(--border-color);
+}
+
+.panel-header h2 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+}
+
+/* Inner spacing for content */
+.panel .calculator,
+.panel .tools {
+  padding: var(--space-6);
+}
+
+@media (max-width: 420px) {
+  .panel-header {
+    padding: var(--space-5) var(--space-4) var(--space-3);
+  }
+  .panel .calculator,
+  .panel .tools {
+    padding: var(--space-4);
+  }
+}
+
+/* -----------------------------
+   Forms / Inputs
+------------------------------ */
+.tool-form,
+.calculator-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+label {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: var(--border) solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--input-text);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  box-shadow: var(--shadow-inset);
+  transition:
+    background-color var(--t-med) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus,
+a:focus {
+  outline: none;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  box-shadow: 0 0 0 var(--ring) var(--focus);
+  border-color: color-mix(in srgb, var(--primary) 60%, var(--border-color));
+}
+
+.hint-text,
+.help-text {
+  font-size: var(--text-xs);
+  color: var(--subtle);
+}
+
+.help-text {
+  margin-top: calc(var(--space-2) * -1);
+}
+
+/* -----------------------------
+   Buttons
+------------------------------ */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.btn {
+  appearance: none;
+  border: var(--border) solid var(--border-color);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.btn:hover {
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--primary-soft));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: color-mix(in srgb, var(--primary) 85%, #000 15%);
+}
+
+body.dark .btn-primary {
+  color: #0b1220;
+}
+
+.btn-primary:hover {
+  background: var(--primary-strong);
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+}
+
+.btn-secondary:hover {
+  background: var(--btn-hover);
+}
+
+/* Consistent copy button style (for future JS-enhanced UI) */
+.copy-btn {
+  appearance: none;
+  border: var(--border) solid var(--border-color);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.copy-btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.copy-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* -----------------------------
+   Output Areas
+------------------------------ */
+.output {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.output h4 {
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+}
+
+.output-box {
+  border: var(--border) solid var(--border-color);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  min-height: 52px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* -----------------------------
+   Calculator UI
+------------------------------ */
+.calculator .field input[readonly] {
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: var(--space-4) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-2) 88%, transparent),
+    var(--surface)
+  );
+}
+
+.calculator-keys {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Each row is 4 columns; keeps layout predictable and responsive */
+.keys-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.calc-btn {
+  appearance: none;
+  border: var(--border) solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-inset);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.calc-btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.calc-btn:active {
+  background: var(--btn-active);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Operator buttons */
+.calc-btn[data-operator] {
+  background: var(--btn-op-bg);
+  color: var(--btn-op-text);
+  border-color: var(--btn-op-border);
+}
+
+/* Equals button */
+#calcEquals {
+  background: var(--btn-eq-bg);
+  color: var(--btn-eq-text);
+  border-color: color-mix(in srgb, var(--btn-eq-bg) 70%, #000 30%);
+}
+
+#calcEquals:hover {
+  background: color-mix(in srgb, var(--btn-eq-bg) 85%, #000 15%);
+}
+
+/* Calculator history */
+.calculator-history {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: var(--border) solid var(--border-color);
+}
+
+.calculator-history h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+}
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.history-list li {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.history-empty {
+  margin-top: var(--space-2);
+  color: var(--subtle);
+  font-size: var(--text-sm);
+}
+
+/* -----------------------------
+   Tools: Navigation + Cards
+------------------------------ */
+.tools-nav {
+  margin-bottom: var(--space-6);
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border: var(--border) solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.tools-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tools-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  border: var(--border) solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.tools-nav-link:hover {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+.tools-nav-link:focus-visible {
+  box-shadow: 0 0 0 var(--ring) var(--focus);
+}
+
+.tool {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: var(--border) solid var(--border-color);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 92%, transparent),
+    var(--surface)
+  );
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--t-med) var(--ease),
+    border-color var(--t-med) var(--ease),
+    box-shadow var(--t-med) var(--ease);
+}
+
+.tool:first-of-type {
+  margin-top: 0;
+}
+
+.tool-header h3 {
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-2);
+}
+
+/* Tool forms spacing */
+.tool-form {
+  margin-top: var(--space-4);
+}
+
+/* -----------------------------
+   Subnet Output Table Styling
+------------------------------ */
+.output-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: var(--border) solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.output-table caption {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  color: var(--subtle);
+  font-size: var(--text-xs);
+}
+
+.output-table th,
+.output-table td {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border) solid var(--border-color);
+  vertical-align: middle;
+}
+
+.output-table tr:first-child th,
+.output-table tr:first-child td {
+  border-top: none;
+}
+
+.output-table th {
+  width: 45%;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.output-table td {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Zebra for readability */
+.output-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--surface));
+}
+
+/* -----------------------------
+   Responsive Tweaks
+------------------------------ */
+@media (max-width: 520px) {
+  .header-inner {
+    padding: var(--space-5) var(--space-4);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn,
+  .theme-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .keys-row {
+    gap: var(--space-2);
+  }
+
+  .calc-btn {
+    padding: var(--space-3);
+    font-size: 1rem;
+  }
+
+  .tool {
+    padding: var(--space-4);
+  }
+}
+
+/* -----------------------------
+   Accessibility: reduced motion
+------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -----------------------------
+   Small quality-of-life styles
+------------------------------ */
+hr {
+  border: none;
+  border-top: var(--border) solid var(--border-color);
+  margin: var(--space-6) 0;
+}
+
+::selection {
+  background: var(--primary-soft);
+}

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Offline IT Calculator Toolkit: Normal calculator, base converter, IPv4 subnet calculator, unit converter, and text/encoding tools." />
+  <title>IT Calculator Toolkit</title>
+
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <h1 class="site-title">IT Calculator Toolkit</h1>
+
+      <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark or light mode">
+        Toggle theme
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" role="main">
+    <div class="app-layout" aria-label="Two-column layout: Calculator and IT Tools">
+      <!-- LEFT: Normal Calculator -->
+      <section id="calculatorSection" class="panel panel-calculator" aria-labelledby="calculatorTitle">
+        <header class="panel-header">
+          <h2 id="calculatorTitle">Normal Calculator</h2>
+        </header>
+
+        <section class="calculator" aria-label="Basic arithmetic calculator">
+          <form id="calculatorForm" class="calculator-form" action="#" method="post" aria-label="Calculator input and controls">
+            <div class="field">
+              <label for="calcDisplay">Display</label>
+              <input
+                id="calcDisplay"
+                name="calcDisplay"
+                type="text"
+                inputmode="none"
+                readonly
+                aria-readonly="true"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <fieldset class="calculator-keys" aria-label="Calculator buttons">
+              <legend class="sr-only">Calculator buttons</legend>
+
+              <div class="keys-row" role="group" aria-label="Clear and actions">
+                <button type="button" id="calcClear" class="calc-btn" data-action="clear" aria-label="Clear">C</button>
+                <button type="button" id="calcBackspace" class="calc-btn" data-action="backspace" aria-label="Backspace">⌫</button>
+                <button type="button" id="calcPercent" class="calc-btn" data-action="percent" aria-label="Percent">%</button>
+                <button type="button" id="calcDivide" class="calc-btn" data-operator="/" aria-label="Divide">÷</button>
+              </div>
+
+              <div class="keys-row" role="group" aria-label="Numbers row 7 to 9">
+                <button type="button" id="calc7" class="calc-btn" data-value="7">7</button>
+                <button type="button" id="calc8" class="calc-btn" data-value="8">8</button>
+                <button type="button" id="calc9" class="calc-btn" data-value="9">9</button>
+                <button type="button" id="calcMultiply" class="calc-btn" data-operator="*" aria-label="Multiply">×</button>
+              </div>
+
+              <div class="keys-row" role="group" aria-label="Numbers row 4 to 6">
+                <button type="button" id="calc4" class="calc-btn" data-value="4">4</button>
+                <button type="button" id="calc5" class="calc-btn" data-value="5">5</button>
+                <button type="button" id="calc6" class="calc-btn" data-value="6">6</button>
+                <button type="button" id="calcSubtract" class="calc-btn" data-operator="-" aria-label="Subtract">−</button>
+              </div>
+
+              <div class="keys-row" role="group" aria-label="Numbers row 1 to 3">
+                <button type="button" id="calc1" class="calc-btn" data-value="1">1</button>
+                <button type="button" id="calc2" class="calc-btn" data-value="2">2</button>
+                <button type="button" id="calc3" class="calc-btn" data-value="3">3</button>
+                <button type="button" id="calcAdd" class="calc-btn" data-operator="+" aria-label="Add">+</button>
+              </div>
+
+              <div class="keys-row" role="group" aria-label="Numbers row 0 and equals">
+                <button type="button" id="calcSign" class="calc-btn" data-action="toggle-sign" aria-label="Toggle sign">±</button>
+                <button type="button" id="calc0" class="calc-btn" data-value="0">0</button>
+                <button type="button" id="calcDot" class="calc-btn" data-value="." aria-label="Decimal point">.</button>
+                <button type="button" id="calcEquals" class="calc-btn" data-action="equals" aria-label="Equals">=</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <section class="calculator-history" aria-labelledby="calcHistoryTitle">
+            <h3 id="calcHistoryTitle">History</h3>
+            <ol id="calcHistoryList" class="history-list" aria-label="Calculation history">
+              <!-- History items will be appended here by JavaScript -->
+            </ol>
+            <p id="calcHistoryEmpty" class="history-empty" aria-live="polite">
+              No history yet.
+            </p>
+          </section>
+        </section>
+      </section>
+
+      <!-- RIGHT: IT Tools -->
+      <section id="itToolsSection" class="panel panel-tools" aria-labelledby="itToolsTitle">
+        <header class="panel-header">
+          <h2 id="itToolsTitle">IT Tools</h2>
+        </header>
+
+        <section class="tools" aria-label="IT tools collection">
+          <nav class="tools-nav" aria-label="IT tools navigation">
+            <ul class="tools-nav-list">
+              <li><a href="#toolBaseConverter" class="tools-nav-link" data-tab="base">Base Converter</a></li>
+              <li><a href="#toolSubnet" class="tools-nav-link" data-tab="subnet">IPv4 Subnet Calculator</a></li>
+              <li><a href="#toolUnitConverter" class="tools-nav-link" data-tab="unit">Unit Converter</a></li>
+              <li><a href="#toolTextEncoding" class="tools-nav-link" data-tab="text">Text / Encoding Tools</a></li>
+            </ul>
+          </nav>
+
+          <!-- a) Base Converter -->
+          <article id="toolBaseConverter" class="tool tool-base" aria-labelledby="baseConverterTitle">
+            <header class="tool-header">
+              <h3 id="baseConverterTitle">Base Converter</h3>
+            </header>
+
+            <form id="baseConverterForm" class="tool-form" action="#" method="post" aria-describedby="baseConverterHelp">
+              <p id="baseConverterHelp" class="help-text">
+                Convert numbers between binary, octal, decimal, and hexadecimal.
+              </p>
+
+              <div class="field">
+                <label for="baseInputValue">Input value</label>
+                <input
+                  id="baseInputValue"
+                  name="baseInputValue"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="baseInputHint"
+                />
+                <p id="baseInputHint" class="hint-text">Example: 1010, 755, 42, 2A</p>
+              </div>
+
+              <div class="field">
+                <label for="baseFrom">From base</label>
+                <select id="baseFrom" name="baseFrom">
+                  <option value="2">Binary (Base 2)</option>
+                  <option value="8">Octal (Base 8)</option>
+                  <option value="10" selected>Decimal (Base 10)</option>
+                  <option value="16">Hexadecimal (Base 16)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="baseTo">To base</label>
+                <select id="baseTo" name="baseTo">
+                  <option value="2" selected>Binary (Base 2)</option>
+                  <option value="8">Octal (Base 8)</option>
+                  <option value="10">Decimal (Base 10)</option>
+                  <option value="16">Hexadecimal (Base 16)</option>
+                </select>
+              </div>
+
+              <div class="actions" role="group" aria-label="Base converter actions">
+                <button type="button" id="baseConvertBtn" class="btn btn-primary" data-action="convert-base">
+                  Convert
+                </button>
+                <button type="reset" id="baseResetBtn" class="btn btn-secondary" data-action="reset-base">
+                  Reset
+                </button>
+              </div>
+
+              <section class="output" aria-labelledby="baseOutputTitle">
+                <h4 id="baseOutputTitle">Output</h4>
+                <div id="baseOutput" class="output-box" role="status" aria-live="polite" aria-atomic="true">
+                  <!-- Converted result will appear here -->
+                </div>
+              </section>
+            </form>
+          </article>
+
+          <!-- b) IPv4 Subnet Calculator -->
+          <article id="toolSubnet" class="tool tool-subnet" aria-labelledby="subnetTitle">
+            <header class="tool-header">
+              <h3 id="subnetTitle">IPv4 Subnet Calculator</h3>
+            </header>
+
+            <form id="subnetForm" class="tool-form" action="#" method="post" aria-describedby="subnetHelp">
+              <p id="subnetHelp" class="help-text">
+                Calculate network details from an IPv4 address and CIDR prefix.
+              </p>
+
+              <div class="field">
+                <label for="ipv4Address">IPv4 address</label>
+                <input
+                  id="ipv4Address"
+                  name="ipv4Address"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="ipv4Hint"
+                />
+                <p id="ipv4Hint" class="hint-text">Example: 192.168.1.10</p>
+              </div>
+
+              <div class="field">
+                <label for="cidrPrefix">CIDR prefix</label>
+                <input
+                  id="cidrPrefix"
+                  name="cidrPrefix"
+                  type="number"
+                  min="0"
+                  max="32"
+                  step="1"
+                  inputmode="numeric"
+                  aria-describedby="cidrHint"
+                />
+                <p id="cidrHint" class="hint-text">Range: 0–32 (example: 24)</p>
+              </div>
+
+              <div class="actions" role="group" aria-label="Subnet calculator actions">
+                <button type="button" id="subnetCalcBtn" class="btn btn-primary" data-action="calculate-subnet">
+                  Calculate
+                </button>
+                <button type="reset" id="subnetResetBtn" class="btn btn-secondary" data-action="reset-subnet">
+                  Reset
+                </button>
+              </div>
+
+              <section class="output" aria-labelledby="subnetOutputTitle">
+                <h4 id="subnetOutputTitle">Output</h4>
+
+                <table class="output-table" aria-describedby="subnetOutputDesc">
+                  <caption id="subnetOutputDesc">Subnet calculation results</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Network address</th>
+                      <td><span id="subnetNetwork">—</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Broadcast address</th>
+                      <td><span id="subnetBroadcast">—</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Subnet mask</th>
+                      <td><span id="subnetMask">—</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Wildcard mask</th>
+                      <td><span id="subnetWildcard">—</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">First host</th>
+                      <td><span id="subnetFirstHost">—</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Last host</th>
+                      <td><span id="subnetLastHost">—</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Total hosts</th>
+                      <td><span id="subnetTotalHosts">—</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Usable hosts</th>
+                      <td><span id="subnetUsableHosts">—</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </section>
+            </form>
+          </article>
+
+          <!-- c) Unit Converter -->
+          <article id="toolUnitConverter" class="tool tool-unit" aria-labelledby="unitConverterTitle">
+            <header class="tool-header">
+              <h3 id="unitConverterTitle">Unit Converter</h3>
+            </header>
+
+            <form id="unitConverterForm" class="tool-form" action="#" method="post" aria-describedby="unitHelp">
+              <p id="unitHelp" class="help-text">
+                Convert common IT units such as data size and transfer rate.
+              </p>
+
+              <div class="field">
+                <label for="unitCategory">Category</label>
+                <select id="unitCategory" name="unitCategory">
+                  <option value="data-size" selected>Data size</option>
+                  <option value="data-rate">Data rate</option>
+                  <option value="time">Time</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="unitInputValue">Value</label>
+                <input
+                  id="unitInputValue"
+                  name="unitInputValue"
+                  type="number"
+                  step="any"
+                  inputmode="decimal"
+                />
+              </div>
+
+              <div class="field">
+                <label for="unitFrom">From</label>
+                <select id="unitFrom" name="unitFrom">
+                  <option value="B">Bytes (B)</option>
+                  <option value="KB">Kilobytes (KB)</option>
+                  <option value="MB">Megabytes (MB)</option>
+                  <option value="GB">Gigabytes (GB)</option>
+                  <option value="TB">Terabytes (TB)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="unitTo">To</label>
+                <select id="unitTo" name="unitTo">
+                  <option value="B">Bytes (B)</option>
+                  <option value="KB">Kilobytes (KB)</option>
+                  <option value="MB" selected>Megabytes (MB)</option>
+                  <option value="GB">Gigabytes (GB)</option>
+                  <option value="TB">Terabytes (TB)</option>
+                </select>
+              </div>
+
+              <div class="actions" role="group" aria-label="Unit converter actions">
+                <button type="button" id="unitConvertBtn" class="btn btn-primary" data-action="convert-unit">
+                  Convert
+                </button>
+                <button type="reset" id="unitResetBtn" class="btn btn-secondary" data-action="reset-unit">
+                  Reset
+                </button>
+              </div>
+
+              <section class="output" aria-labelledby="unitOutputTitle">
+                <h4 id="unitOutputTitle">Output</h4>
+                <div id="unitOutput" class="output-box" role="status" aria-live="polite" aria-atomic="true">
+                  <!-- Conversion result will appear here -->
+                </div>
+              </section>
+            </form>
+          </article>
+
+          <!-- d) Text / Encoding Tools -->
+          <article id="toolTextEncoding" class="tool tool-text" aria-labelledby="textToolsTitle">
+            <header class="tool-header">
+              <h3 id="textToolsTitle">Text / Encoding Tools</h3>
+            </header>
+
+            <form id="textToolsForm" class="tool-form" action="#" method="post" aria-describedby="textToolsHelp">
+              <p id="textToolsHelp" class="help-text">
+                Encode/decode text and run quick text utilities.
+              </p>
+
+              <div class="field">
+                <label for="textToolMode">Tool</label>
+                <select id="textToolMode" name="textToolMode">
+                  <option value="base64-encode" selected>Base64 Encode</option>
+                  <option value="base64-decode">Base64 Decode</option>
+                  <option value="url-encode">URL Encode</option>
+                  <option value="url-decode">URL Decode</option>
+                  <option value="hash">Hash (MD5/SHA)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="textInput">Input</label>
+                <textarea
+                  id="textInput"
+                  name="textInput"
+                  rows="6"
+                  autocomplete="off"
+                  spellcheck="false"
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label for="hashAlgorithm">Hash algorithm</label>
+                <select id="hashAlgorithm" name="hashAlgorithm">
+                  <option value="md5">MD5</option>
+                  <option value="sha1">SHA-1</option>
+                  <option value="sha256" selected>SHA-256</option>
+                  <option value="sha512">SHA-512</option>
+                </select>
+              </div>
+
+              <div class="actions" role="group" aria-label="Text tools actions">
+                <button type="button" id="textConvertBtn" class="btn btn-primary" data-action="convert-text">
+                  Convert
+                </button>
+                <button type="reset" id="textResetBtn" class="btn btn-secondary" data-action="reset-text">
+                  Reset
+                </button>
+              </div>
+
+              <section class="output" aria-labelledby="textOutputTitle">
+                <h4 id="textOutputTitle">Output</h4>
+                <div id="textOutput" class="output-box" role="status" aria-live="polite" aria-atomic="true">
+                  <!-- Output will appear here -->
+                </div>
+              </section>
+            </form>
+          </article>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>Offline IT Calculator Toolkit</p>
+  </footer>
+</body>
+</html>
