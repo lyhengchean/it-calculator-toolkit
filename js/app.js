@@ -31,6 +31,56 @@
   function clamp(n, min, max) {
     return Math.max(min, Math.min(max, n));
   }
+  function compressIPv6(parts) {
+    let bestStart = -1;
+    let bestLen = 0;
+    let currStart = -1;
+    let currLen = 0;
+
+    for (let i = 0; i <= parts.length; i++) {
+      if (i < parts.length && parts[i] === "0000") {
+        if (currStart === -1) currStart = i;
+        currLen++;
+      } else {
+        if (currLen > bestLen) {
+          bestLen = currLen;
+          bestStart = currStart;
+        }
+        currStart = -1;
+        currLen = 0;
+      }
+    }
+
+    if (bestLen < 2) return parts.join(":");
+
+    const before = parts.slice(0, bestStart).join(":");
+    const after = parts.slice(bestStart + bestLen).join(":");
+
+    if (!before && !after) return "::";
+    if (!before) return "::" + after;
+    if (!after) return before + "::";
+
+    return before + "::" + after;
+  }
+
+  function expandIPv6String(parts) {
+    return parts.join(":");
+  }
+
+  function ipv6Reset() {
+    if (ipv6Tool.out.network) setText(ipv6Tool.out.network, "—");
+    if (ipv6Tool.out.first) setText(ipv6Tool.out.first, "—");
+    if (ipv6Tool.out.last) setText(ipv6Tool.out.last, "—");
+    if (ipv6Tool.out.total) setText(ipv6Tool.out.total, "—");
+  }
+
+  function bigIntToIPv6(num, compressed = true) {
+    const parts = [];
+    for (let i = 7; i >= 0; i--) {
+      parts.push(((num >> BigInt(i * 16)) & 0xffffn).toString(16).padStart(4, "0"));
+    }
+    return compressed ? compressIPv6(parts) : expandIPv6String(parts);
+  }
 
   function isNonEmptyString(v) {
     return typeof v === "string" && v.trim().length > 0;
@@ -907,6 +957,120 @@
     subnetTool.calcBtn?.addEventListener("click", subnetCalculate);
     byId("subnetForm")?.addEventListener("reset", () => queueMicrotask(subnetReset));
   }
+  /* =========================================================
+   IPv6 Subnet Calculator
+  ========================================================= */
+
+  const ipv6Tool = {
+    ip: null,
+    prefix: null,
+    formatToggle: null, // NEW
+    calcBtn: null,
+    out: {}
+  };
+
+  // Expand compressed IPv6
+  function expandIPv6(address) {
+    const parts = address.trim().toLowerCase().split("::");
+    if (parts.length > 2) return null;
+
+    const parseSide = (s) => {
+      if (!s) return [];
+      const arr = s.split(":");
+      for (const h of arr) {
+        if (!/^[0-9a-f]{1,4}$/.test(h)) return null;
+      }
+      return arr;
+    };
+
+    const head = parseSide(parts[0]);
+    const tail = parts[1] !== undefined ? parseSide(parts[1]) : [];
+
+    if (!head || !tail) return null;
+
+    const missing = 8 - (head.length + tail.length);
+    if (missing < 0) return null;
+
+    return [
+      ...head,
+      ...Array(missing).fill("0"),
+      ...tail
+    ].map(h => h.padStart(4, "0"));
+  }
+
+  // Convert IPv6 to BigInt
+  function ipv6ToBigInt(parts) {
+    return parts.reduce(
+      (acc, part) => (acc << 16n) + BigInt("0x" + part),
+      0n
+    );
+  }
+
+  function ipv6Calculate() {
+    const ipStr = ipv6Tool.ip.value.trim();
+    const prefix = Number(ipv6Tool.prefix.value);
+
+    const expanded = expandIPv6(ipStr);
+    if (!expanded || prefix < 0 || prefix > 128) {
+      setIPv6Error("Invalid IPv6 address or prefix.");
+      return;
+    }
+
+    const ipNum = ipv6ToBigInt(expanded);
+    const mask = prefix === 0
+      ? 0n
+      : (~0n << BigInt(128 - prefix)) & ((1n << 128n) - 1n);
+
+    const network = ipNum & mask;
+    const total = 1n << BigInt(128 - prefix);
+    const last = network + total - 1n;
+    const compressed = ipv6Tool.formatToggle?.checked !== false;
+
+    if (ipv6Tool.out.network) {
+      setText(
+        ipv6Tool.out.network,
+        `${bigIntToIPv6(network, compressed)}/${prefix}`
+      );
+    }
+    if (ipv6Tool.out.first) setText(ipv6Tool.out.first, bigIntToIPv6(network, compressed));
+    if (ipv6Tool.out.last) setText(ipv6Tool.out.last, bigIntToIPv6(last, compressed));
+    if (ipv6Tool.out.total) setText(ipv6Tool.out.total, formatBigIntReadable(total));
+  }
+
+  function formatBigIntReadable(n) {
+    const s = n.toString();
+    if (s.length <= 15) return s;
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function setIPv6Error(msg) {
+    if (ipv6Tool.out.network) setText(ipv6Tool.out.network, msg);
+    if (ipv6Tool.out.first) setText(ipv6Tool.out.first, "—");
+    if (ipv6Tool.out.last) setText(ipv6Tool.out.last, "—");
+    if (ipv6Tool.out.total) setText(ipv6Tool.out.total, "—");
+  }
+
+  function initIPv6Calculator() {
+    ipv6Tool.ip = byId("ipv6Address");
+    ipv6Tool.prefix = byId("ipv6Prefix");
+    ipv6Tool.formatToggle = byId("ipv6FormatToggle"); // NEW
+    ipv6Tool.calcBtn = byId("ipv6CalcBtn");
+
+    ipv6Tool.out.network = byId("ipv6Network");
+    ipv6Tool.out.first = byId("ipv6First");
+    ipv6Tool.out.last = byId("ipv6Last");
+    ipv6Tool.out.total = byId("ipv6Total");
+
+    ipv6Tool.calcBtn?.addEventListener("click", ipv6Calculate);
+    ipv6Tool.formatToggle?.addEventListener("change", () => {
+      if (ipv6Tool.ip.value && ipv6Tool.prefix.value) {
+        ipv6Calculate();
+      }
+    });
+    byId("ipv6Form")?.addEventListener("reset", () =>
+      queueMicrotask(ipv6Reset)
+    );
+  }
 
   /* =========================================================
      5) Unit Converter (bits/bytes, 1000 vs 1024 toggle)
@@ -1393,6 +1557,7 @@
     initUnitConverter();
     initTextTools();
     initToolNav();
+    initIPv6Calculator();
   }
 
   if (document.readyState === "loading") {
